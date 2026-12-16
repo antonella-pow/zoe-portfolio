@@ -165,13 +165,18 @@ nav{
   transition:opacity 0.3s;
 }
 .vlightbox.open{opacity:1;pointer-events:auto}
+.vlightbox-wrap{
+  display:flex;align-items:center;gap:2rem;
+  max-width:95vw;max-height:95vh;
+}
 .vlightbox-inner{
   width:min(400px,80vh * 9 / 16);
   height:min(90vh,80vw * 16 / 9);
-  max-width:90vw;max-height:90vh;
+  max-width:50vw;max-height:90vh;
   aspect-ratio:9/16;
   position:relative;
   border-radius:4px;overflow:hidden;
+  flex-shrink:0;
 }
 .vlightbox-inner iframe{
   position:absolute;top:-20%;left:-5%;
@@ -185,10 +190,15 @@ nav{
 }
 .vlightbox-close:hover{opacity:1}
 .vlightbox-desc{
-  position:absolute;bottom:1.5rem;left:0;right:0;
-  text-align:center;
-  font-size:0.5rem;font-weight:300;letter-spacing:0.2em;
-  text-transform:uppercase;color:rgba(255,255,255,0.6);
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-size:1rem;font-weight:200;letter-spacing:0.25em;
+  text-transform:uppercase;color:rgba(255,255,255,0.7);
+  max-height:80vh;
+}
+@media(max-width:768px){
+  .vlightbox-wrap{flex-direction:column;gap:1rem}
+  .vlightbox-inner{max-width:90vw}
+  .vlightbox-desc{writing-mode:horizontal-tb;font-size:0.6rem;max-height:none;text-align:center}
 }
 
 /* ══ FADE ══ */
@@ -338,8 +348,7 @@ nav{
         <div class="fi fade"><span class="fiaño">2024</span><p class="finombre">Street Dance</p><p class="filugar">Valentín Pinoli — EDASH</p></div>
         <div class="fi fade"><span class="fiaño">2024</span><p class="finombre">Danza Aérea</p><p class="filugar">Paula Bandini</p></div>
         <div class="fi fade"><span class="fiaño">2023 — 2024</span><p class="finombre">Danza Clásica</p><p class="filugar">Sergio Hochbaum</p></div>
-        <div class="fi fade"><span class="fiaño">2014</span><p class="finombre">Hip Hop · Jazz</p><p class="filugar">Georgi Seva</p></div>
-        <div class="fi fade"><span class="fiaño">2011 — 2022</span><p class="finombre">Varios Estilos</p><p class="filugar">Hip Hop · Jazz · Contemporáneo · Urbano · Danza Clásica · Contempo Fusión · Tela · Aro · Gimnasia Deportiva · entre otros — EDASH Cultura</p></div>
+        <div class="fi fade"><span class="fiaño">2011 — 2022</span><p class="finombre">Varios Estilos</p><p class="filugar">Hip Hop · Jazz · Contemporáneo · Urbano · Danza Clásica · Contempo Fusión · Tela · Aro · Gimnasia Deportiva · entre otros</p></div>
       </div>
     </div>
   </div>
@@ -395,8 +404,10 @@ nav{
 
 <div class="vlightbox" id="vlightbox" onclick="closeLightbox(event)">
   <button class="vlightbox-close" onclick="closeLightbox(event)">✕</button>
-  <div class="vlightbox-inner" id="vlightbox-inner"></div>
-  <p class="vlightbox-desc" id="vlightbox-desc"></p>
+  <div class="vlightbox-wrap">
+    <div class="vlightbox-inner" id="vlightbox-inner"></div>
+    <p class="vlightbox-desc" id="vlightbox-desc"></p>
+  </div>
 </div>
 
 <script>
@@ -409,7 +420,7 @@ function playVideo(el) {
   document.getElementById('vlightbox').classList.add('open');
 }
 function closeLightbox(e) {
-  if (e.target.closest('.vlightbox-inner')) return;
+  if (e.target.closest('.vlightbox-wrap')) return;
   var lb = document.getElementById('vlightbox');
   lb.classList.remove('open');
   document.getElementById('vlightbox-inner').innerHTML = '';
