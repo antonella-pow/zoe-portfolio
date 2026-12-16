@@ -156,6 +156,41 @@ nav{
 .coval{font-size:0.58rem;font-weight:300;color:white;text-decoration:none;display:block;border-bottom:1px solid rgba(255,255,255,0.18);padding-bottom:0.35rem;transition:border-color 0.2s;letter-spacing:0.18em;text-transform:uppercase}
 .coval:hover{border-color:white}
 
+/* ══ LIGHTBOX ══ */
+.vlightbox{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.92);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.3s;
+}
+.vlightbox.open{opacity:1;pointer-events:auto}
+.vlightbox-inner{
+  width:min(400px,80vh * 9 / 16);
+  height:min(90vh,80vw * 16 / 9);
+  max-width:90vw;max-height:90vh;
+  aspect-ratio:9/16;
+  position:relative;
+  border-radius:4px;overflow:hidden;
+}
+.vlightbox-inner iframe{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;border:none;
+}
+.vlightbox-close{
+  position:absolute;top:1.5rem;right:2rem;
+  font-size:1.5rem;color:white;cursor:pointer;
+  z-index:201;opacity:0.6;transition:opacity 0.2s;
+  background:none;border:none;
+}
+.vlightbox-close:hover{opacity:1}
+.vlightbox-desc{
+  position:absolute;bottom:1.5rem;left:0;right:0;
+  text-align:center;
+  font-size:0.5rem;font-weight:300;letter-spacing:0.2em;
+  text-transform:uppercase;color:rgba(255,255,255,0.6);
+}
+
 /* ══ FADE ══ */
 .fade{opacity:0;transform:translateY(12px);transition:opacity 0.5s ease,transform 0.5s ease}
 .fade.on{opacity:1;transform:translateY(0)}
@@ -164,6 +199,13 @@ nav{
    MOBILE
 ══════════════════════ */
 @media(max-width:768px){
+
+  :root{--gris:#666}
+  .vdesc{color:#aaa}
+  .ld{color:rgba(255,255,255,0.55)}
+  .filugar{font-weight:400}
+  .hi-sub{color:#666}
+  .plabel{color:#666}
 
   /* NAV mobile: logo arriba, links en fila compacta */
   nav{
@@ -351,15 +393,35 @@ nav{
 
 </div>
 
+<div class="vlightbox" id="vlightbox" onclick="closeLightbox(event)">
+  <button class="vlightbox-close" onclick="closeLightbox(event)">✕</button>
+  <div class="vlightbox-inner" id="vlightbox-inner"></div>
+  <p class="vlightbox-desc" id="vlightbox-desc"></p>
+</div>
+
 <script>
-// Play video on click
 function playVideo(el) {
+  if (window.innerWidth >= 769) {
+    var iframe = el.querySelector('iframe');
+    var desc = el.closest('.vc').querySelector('.vdesc');
+    var box = document.getElementById('vlightbox-inner');
+    box.innerHTML = '<iframe src="' + iframe.src + '&autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+    document.getElementById('vlightbox-desc').textContent = desc ? desc.textContent : '';
+    document.getElementById('vlightbox').classList.add('open');
+    return;
+  }
   el.classList.add('playing');
   var iframe = el.querySelector('iframe');
   var src = iframe.src;
   if (!src.includes('autoplay=1')) {
     iframe.src = src + (src.includes('?') ? '&' : '?') + 'autoplay=1';
   }
+}
+function closeLightbox(e) {
+  if (e.target.closest('.vlightbox-inner')) return;
+  var lb = document.getElementById('vlightbox');
+  lb.classList.remove('open');
+  document.getElementById('vlightbox-inner').innerHTML = '';
 }
 
 // Ajustar top del paginas según altura real del nav (puede ser 1 o 2 filas en mobile)
