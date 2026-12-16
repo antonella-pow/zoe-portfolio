@@ -93,10 +93,10 @@ nav{
 .ld{color:rgba(255,255,255,0.35)}.lc{color:var(--rojo)}
 .sec-titulo{font-size:clamp(0.9rem,1.8vw,1.4rem);font-weight:200;letter-spacing:0.35em;text-transform:uppercase;margin-bottom:1.2rem}
 .td{color:var(--crema)}.tc{color:var(--carbon)}
-.vgrid{display:flex;gap:0.8rem;flex:1;min-height:0}
-.vc{flex:1;min-width:0;background:#161616;border-radius:2px;overflow:hidden;border:1px solid #242424;transition:border-color 0.3s;display:flex;flex-direction:column}
+.vgrid{display:flex;gap:0.8rem;flex:1;min-height:0;justify-content:center}
+.vc{flex:none;min-width:0;height:100%;background:#161616;border-radius:2px;overflow:hidden;border:1px solid #242424;transition:border-color 0.3s;display:flex;flex-direction:column}
 .vc:hover{border-color:var(--rojo)}
-.vw{flex:1;min-height:0;position:relative;overflow:hidden;background:#0a0a0a;cursor:pointer}
+.vw{flex:1;min-height:0;aspect-ratio:9/16;position:relative;overflow:hidden;background:#0a0a0a;cursor:pointer}
 .vw iframe{
   position:absolute;
   top:0;left:0;
@@ -208,7 +208,7 @@ nav{
   .vgrid::-webkit-scrollbar{display:none}
   .vc{
     flex:none;
-    width:62vw;
+    width:auto;
     scroll-snap-align:start;
     height:100%;
   }
