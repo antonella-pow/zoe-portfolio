@@ -386,6 +386,7 @@ nav{
           <div><span class="colabel">Email</span><a href="mailto:zoe.mdubois@gmail.com" class="coval">zoe.mdubois@gmail.com</a></div>
           <div><span class="colabel">Teléfono</span><a href="tel:+5491123347602" class="coval">+54 9 11 2334-7602</a></div>
           <div><span class="colabel">Ubicación</span><span class="coval">Zona Oeste, Buenos Aires</span></div>
+          <div><span class="colabel">Instagram</span><a href="https://www.instagram.com/zoeemedone" target="_blank" class="coval">@zoeemedone</a></div>
         </div>
       </div>
     </div>
@@ -401,21 +402,12 @@ nav{
 
 <script>
 function playVideo(el) {
-  if (window.innerWidth >= 769) {
-    var iframe = el.querySelector('iframe');
-    var desc = el.closest('.vc').querySelector('.vdesc');
-    var box = document.getElementById('vlightbox-inner');
-    box.innerHTML = '<iframe src="' + iframe.src + '&autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
-    document.getElementById('vlightbox-desc').textContent = desc ? desc.textContent : '';
-    document.getElementById('vlightbox').classList.add('open');
-    return;
-  }
-  el.classList.add('playing');
   var iframe = el.querySelector('iframe');
-  var src = iframe.src;
-  if (!src.includes('autoplay=1')) {
-    iframe.src = src + (src.includes('?') ? '&' : '?') + 'autoplay=1';
-  }
+  var desc = el.closest('.vc').querySelector('.vdesc');
+  var box = document.getElementById('vlightbox-inner');
+  box.innerHTML = '<iframe src="' + iframe.src + '&autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  document.getElementById('vlightbox-desc').textContent = desc ? desc.textContent : '';
+  document.getElementById('vlightbox').classList.add('open');
 }
 function closeLightbox(e) {
   if (e.target.closest('.vlightbox-inner')) return;
