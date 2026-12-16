@@ -93,11 +93,7 @@ nav{
 .ld{color:rgba(255,255,255,0.35)}.lc{color:var(--rojo)}
 .sec-titulo{font-size:clamp(0.9rem,1.8vw,1.4rem);font-weight:200;letter-spacing:0.35em;text-transform:uppercase;margin-bottom:1.2rem}
 .td{color:var(--crema)}.tc{color:var(--carbon)}
-.vlayout{display:flex;flex-direction:column;gap:0.8rem;flex:1;min-height:0}
-.vhero{flex:1;min-height:0}
-.vhero .vc{height:100%}
-.vhero .vw iframe{top:50%;left:50%;transform:translate(-50%,-50%);width:200%;height:300%;border:none;pointer-events:none}
-.vgrid{display:flex;gap:0.8rem;flex:2;min-height:0}
+.vgrid{display:flex;gap:0.8rem;flex:1;min-height:0}
 .vc{flex:1;min-width:0;background:#161616;border-radius:2px;overflow:hidden;border:1px solid #242424;transition:border-color 0.3s;display:flex;flex-direction:column}
 .vc:hover{border-color:var(--rojo)}
 .vw{flex:1;min-height:0;position:relative;overflow:hidden;background:#0a0a0a;cursor:pointer}
@@ -278,16 +274,12 @@ nav{
     <div class="p-videos">
       <p class="sec-label ld fade">Material audiovisual</p>
       <h2 class="sec-titulo td fade">Trabajo en escena</h2>
-      <div class="vlayout">
-        <div class="vhero fade">
-          <div class="vc"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/-cSY0f_DjA8?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Risk it all · Belén Farías</p></div></div>
-        </div>
-        <div class="vgrid">
-          <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/ySyKRsYacWo?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Into you · Belén García y Arianna Santangelo</p></div></div>
-          <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/Y_hRercEHfk?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Gran Rex · Muestra La Estación (2025) · Belén Farías</p></div></div>
-          <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/fVGYdbr5dts?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">FEIN · Belén Farías</p></div></div>
-          <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/_BURlBDwKSI?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">So high · Belén Farías</p></div></div>
-        </div>
+      <div class="vgrid">
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/ySyKRsYacWo?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Into you · Belén García y Arianna Santangelo</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/Y_hRercEHfk?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Gran Rex · Muestra La Estación (2025) · Belén Farías</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/fVGYdbr5dts?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">FEIN · Belén Farías</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/-cSY0f_DjA8?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Risk it all · Belén Farías</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/_BURlBDwKSI?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">So high · Belén Farías</p></div></div>
       </div>
     </div>
   </div>
