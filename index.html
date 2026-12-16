@@ -166,7 +166,7 @@ nav{
 }
 .vlightbox.open{opacity:1;pointer-events:auto}
 .vlightbox-wrap{
-  display:flex;align-items:center;gap:2rem;
+  display:flex;align-items:center;gap:2.5rem;
   max-width:95vw;max-height:95vh;
 }
 .vlightbox-inner{
@@ -177,6 +177,7 @@ nav{
   position:relative;
   border-radius:4px;overflow:hidden;
   flex-shrink:0;
+  order:2;
 }
 .vlightbox-inner iframe{
   position:absolute;top:-20%;left:-5%;
@@ -190,15 +191,16 @@ nav{
 }
 .vlightbox-close:hover{opacity:1}
 .vlightbox-desc{
-  writing-mode:vertical-rl;text-orientation:mixed;
-  font-size:1rem;font-weight:200;letter-spacing:0.25em;
-  text-transform:uppercase;color:rgba(255,255,255,0.7);
-  max-height:80vh;
+  order:1;
+  max-width:18vw;
+  font-size:clamp(0.7rem,1.4vw,1.1rem);font-weight:200;letter-spacing:0.25em;
+  text-transform:uppercase;color:rgba(255,255,255,0.6);
+  line-height:1.6;text-align:right;
 }
 @media(max-width:768px){
   .vlightbox-wrap{flex-direction:column;gap:1rem}
-  .vlightbox-inner{max-width:90vw}
-  .vlightbox-desc{writing-mode:horizontal-tb;font-size:0.6rem;max-height:none;text-align:center}
+  .vlightbox-inner{max-width:90vw;order:1}
+  .vlightbox-desc{order:2;max-width:90vw;font-size:0.55rem;text-align:center}
 }
 
 /* ══ FADE ══ */
