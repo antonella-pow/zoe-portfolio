@@ -93,15 +93,15 @@ nav{
 .ld{color:rgba(255,255,255,0.35)}.lc{color:var(--rojo)}
 .sec-titulo{font-size:clamp(0.9rem,1.8vw,1.4rem);font-weight:200;letter-spacing:0.35em;text-transform:uppercase;margin-bottom:1.2rem}
 .td{color:var(--crema)}.tc{color:var(--carbon)}
-.vgrid{display:flex;gap:0.8rem;flex:1;min-height:0;justify-content:center}
-.vc{flex:none;min-width:0;height:100%;background:#161616;border-radius:2px;overflow:hidden;border:1px solid #242424;transition:border-color 0.3s;display:flex;flex-direction:column}
+.vgrid{display:flex;gap:0.8rem;flex:1;min-height:0}
+.vc{flex:1;min-width:0;background:#161616;border-radius:2px;overflow:hidden;border:1px solid #242424;transition:border-color 0.3s;display:flex;flex-direction:column}
 .vc:hover{border-color:var(--rojo)}
-.vw{flex:1;min-height:0;aspect-ratio:9/16;position:relative;overflow:hidden;background:#0a0a0a;cursor:pointer}
+.vw{flex:1;min-height:0;position:relative;overflow:hidden;background:#0a0a0a;cursor:pointer}
 .vw iframe{
   position:absolute;
-  top:0;left:0;
-  width:100%;
-  height:100%;
+  top:-15%;left:-5%;
+  width:110%;
+  height:130%;
   border:none;
   pointer-events:none;
 }
@@ -208,7 +208,7 @@ nav{
   .vgrid::-webkit-scrollbar{display:none}
   .vc{
     flex:none;
-    width:auto;
+    width:62vw;
     scroll-snap-align:start;
     height:100%;
   }
@@ -275,11 +275,11 @@ nav{
       <p class="sec-label ld fade">Material audiovisual</p>
       <h2 class="sec-titulo td fade">Trabajo en escena</h2>
       <div class="vgrid">
-        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/ySyKRsYacWo" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Femme Performance · 2025</p></div></div>
-        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/Y_hRercEHfk" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Contemporáneo · 2025</p></div></div>
-        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/fVGYdbr5dts" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Coreografía · 2025</p></div></div>
-        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/-cSY0f_DjA8" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Street Dance · 2024</p></div></div>
-        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/_BURlBDwKSI" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Danza Clásica · 2023</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/ySyKRsYacWo?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Femme Performance · 2025</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/Y_hRercEHfk?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Contemporáneo · 2025</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/fVGYdbr5dts?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Coreografía · 2025</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/-cSY0f_DjA8?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Street Dance · 2024</p></div></div>
+        <div class="vc fade"><div class="vw" onclick="playVideo(this)"><div class="vw-overlay"><div class="vw-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div><iframe src="https://www.youtube.com/embed/_BURlBDwKSI?controls=0&showinfo=0&rel=0&modestbranding=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div><div class="vinfo"><p class="vdesc">Danza Clásica · 2023</p></div></div>
       </div>
     </div>
   </div>
